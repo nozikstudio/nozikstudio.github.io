@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jet PDF: Fast PDF Reader &amp; Editor | NozikStudio</title>
+<meta name="description" content="Jet PDF is a fast, offline PDF reader and editor for Android: scan, sign, annotate, OCR, merge, split, compress, print and password-protect PDFs.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Jet PDF: Fast PDF Reader & Editor">
+<meta property="og:description" content="Open, scan, sign and edit PDFs in a blink. Free for Android.">
+<meta property="og:image" content="https://nozikstudio.github.io/jetpdf/icon.png">
+<style>
+  :root {
+    --navy: #0b1240;
+    --blue: #2251ff;
+    --red: #e8231c;
+    --ink: #10142e;
+    --muted: #5b6285;
+    --card: #ffffff;
+    --bg: #f3f5fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Georgian", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  header.hero {
+    color: #fff;
+    background:
+      radial-gradient(600px 320px at 85% 10%, rgba(232, 35, 28, .45), transparent 70%),
+      radial-gradient(520px 300px at 10% 90%, rgba(0, 200, 255, .25), transparent 70%),
+      linear-gradient(135deg, #0b1240 0%, #1b2a8f 55%, #3346f5 100%);
+    padding: 22px 0 70px;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { font-weight: 600; letter-spacing: .3px; opacity: .9; font-size: 15px; }
+  .langs { display: flex; gap: 6px; }
+  .langs button {
+    background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer;
+  }
+  .langs button.on { background: #fff; color: var(--navy); }
+
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; margin-top: 46px; }
+  .app-id { display: flex; align-items: center; gap: 16px; }
+  .app-id img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+  .app-id h1 { margin: 0; font-size: 44px; line-height: 1.05; }
+  .tagline { font-size: 21px; margin: 22px 0 10px; font-weight: 600; }
+  .lead { font-size: 16.5px; opacity: .88; margin: 0 0 26px; max-width: 520px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    background: var(--red); color: #fff; font-weight: 700; padding: 14px 22px; border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(232, 35, 28, .45); transition: transform .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 22px; height: 22px; }
+  .free { font-size: 14px; opacity: .8; }
+
+  .phones { position: relative; height: 470px; }
+  .phones img {
+    position: absolute; width: 220px; border-radius: 22px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, .45);
+  }
+  .phones img:nth-child(1) { left: 0; top: 40px; transform: rotate(-6deg); }
+  .phones img:nth-child(2) { right: 0; top: 0; transform: rotate(5deg); }
+
+  section { padding: 64px 0; }
+  h2 { font-size: 30px; margin: 0 0 8px; text-align: center; }
+  .sub { text-align: center; color: var(--muted); margin: 0 auto 36px; max-width: 600px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature {
+    background: var(--card); border-radius: 18px; padding: 22px;
+    box-shadow: 0 2px 12px rgba(16, 20, 46, .06);
+  }
+  .feature .ic {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 22px; margin-bottom: 12px;
+  }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .gallery img { width: 100%; border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 20, 46, .12); }
+
+  .privacy {
+    background: var(--card); border-radius: 20px; padding: 30px; display: flex; gap: 22px; align-items: center;
+    box-shadow: 0 2px 12px rgba(16, 20, 46, .06);
+  }
+  .privacy .shield { font-size: 40px; }
+  .privacy h3 { margin: 0 0 6px; }
+  .privacy p { margin: 0; color: var(--muted); }
+
+  footer { background: var(--navy); color: #c9cff0; padding: 34px 0; font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+  footer a { color: #fff; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .phones { height: 400px; max-width: 420px; margin: 10px auto 0; width: 100%; }
+    .phones img { width: 190px; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .app-id h1 { font-size: 36px; }
+  }
+  @media (max-width: 520px) {
+    .features { grid-template-columns: 1fr; }
+    .privacy { flex-direction: column; text-align: center; }
+    .phones { height: 330px; }
+    .phones img { width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">NozikStudio</div>
+      <div class="langs">
+        <button data-lang="en">EN</button>
+        <button data-lang="ka">ქარ</button>
+        <button data-lang="ru">RU</button>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="app-id">
+          <img src="icon.png" alt="Jet PDF icon">
+          <h1>Jet PDF</h1>
+        </div>
+        <p class="tagline" data-t="tagline"></p>
+        <p class="lead" data-t="lead"></p>
+        <div class="cta">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.nozikstudio.jetpdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2zm11.1 11.4 2.6 2.6-11.9 6.8 9.3-9.4zm0-2.4L5.4 1.4l11.9 6.8-2.6 2.6zM21 12c0 .5-.3 1-.8 1.3l-2.5 1.4-2.8-2.7 2.8-2.7 2.5 1.4c.5.3.8.8.8 1.3z"/></svg>
+            <span data-t="cta"></span>
+          </a>
+          <span class="free" data-t="free"></span>
+        </div>
+      </div>
+      <div class="phones">
+        <img src="shot1.jpg" alt="">
+        <img src="shot2.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="featTitle"></h2>
+    <p class="sub" data-t="featSub"></p>
+    <div class="features" id="features"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="gallery">
+      <img src="shot1.jpg" alt="">
+      <img src="shot2.jpg" alt="">
+      <img src="shot3.jpg" alt="">
+      <img src="shot4.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="privacy">
+      <div class="shield">🔒</div>
+      <div>
+        <h3 data-t="privTitle"></h3>
+        <p><span data-t="privText"></span> <a href="privacy.html" data-t="privLink"></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 NozikStudio</div>
+    <div>
+      <a href="privacy.html" data-t="privLink"></a> ·
+      <a href="mailto:Nozikstudio@gmail.com">Nozikstudio@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const FEATURES = [
+    ["⚡", "#fff1e6"], ["📷", "#e8f0ff"], ["✍️", "#eaf8f0"], ["🖍️", "#fff8d6"], ["🔤", "#f1ebff"],
+    ["🧰", "#e6f7fb"], ["🔒", "#ffeaea"], ["🖨️", "#eef0f6"], ["🌙", "#e9ecff"]
+  ];
+  const T = {
+    en: {
+      tagline: "The fast PDF reader & editor",
+      lead: "Open big PDFs in a blink. Scan, sign, annotate and edit documents right on your phone: no account, works offline.",
+      cta: "Get it on Google Play", free: "Free • Android 7.0+",
+      featTitle: "Everything you need for PDFs", featSub: "One small, fast app instead of five.",
+      f: [
+        ["Instant opening", "Every PDF on your phone in one list. Search, sort, favorites and reading progress."],
+        ["Document scanner", "Camera scanning with automatic edges and shadow removal, saved as PDF."],
+        ["Sign & fill forms", "Sign with your finger, add the date and fill PDF forms in seconds."],
+        ["Annotate", "Pen, highlighter and text notes on any page."],
+        ["Text from photos (OCR)", "Copy text from scans and photos in English, Russian and Georgian."],
+        ["All PDF tools", "Merge, split, compress, rotate, organize pages, JPG ↔ PDF."],
+        ["Passwords", "Open protected PDFs, add or remove a password."],
+        ["Print & share", "Print to any printer, share files or single pages."],
+        ["Easy on the eyes", "Dark mode, Eye Comfort, full screen and read aloud. 11 languages."]
+      ],
+      privTitle: "Your files stay on your phone",
+      privText: "Jet PDF works offline. Documents are never uploaded anywhere.",
+      privLink: "Privacy policy"
+    },
+    ka: {
+      tagline: "სწრაფი PDF რიდერი და რედაქტორი",
+      lead: "დიდი PDF-ებიც წამში იხსნება. დაასკანერე, მოაწერე ხელი, მონიშნე და შეცვალე დოკუმენტები პირდაპირ ტელეფონში: ანგარიშის გარეშე, ინტერნეტის გარეშეც.",
+      cta: "ჩამოტვირთე Google Play-დან", free: "უფასო • Android 7.0+",
+      featTitle: "ყველაფერი PDF-ისთვის", featSub: "ერთი პატარა, სწრაფი აპი ხუთის ნაცვლად.",
+      f: [
+        ["მყისიერი გახსნა", "ტელეფონის ყველა PDF ერთ სიაში. ძებნა, დალაგება, რჩეულები და კითხვის პროგრესი."],
+        ["დოკუმენტის სკანერი", "კამერით სკანირება ავტომატური კიდეებით და ჩრდილის მოშორებით, PDF-ად."],
+        ["ხელმოწერა და ფორმები", "მოაწერე თითით, დაამატე თარიღი და შეავსე PDF ფორმები წამებში."],
+        ["მონიშვნები", "კალამი, მარკერი და ტექსტური შენიშვნები ნებისმიერ გვერდზე."],
+        ["ტექსტი ფოტოდან (OCR)", "დააკოპირე ტექსტი სკანიდან და ფოტოდან ქართულად, ინგლისურად და რუსულად."],
+        ["ყველა PDF ხელსაწყო", "გაერთიანება, დაყოფა, შეკუმშვა, შემობრუნება, გვერდების მართვა, JPG ↔ PDF."],
+        ["პაროლები", "გახსენი დაცული PDF-ები, დაადე ან მოხსენი პაროლი."],
+        ["ბეჭდვა და გაზიარება", "დაბეჭდე ნებისმიერ პრინტერზე, გააზიარე ფაილი ან ცალკე გვერდი."],
+        ["თვალისთვის კომფორტული", "მუქი რეჟიმი, Eye Comfort, სრული ეკრანი და ხმამაღლა კითხვა. 11 ენა."]
+      ],
+      privTitle: "შენი ფაილები შენს ტელეფონში რჩება",
+      privText: "Jet PDF ინტერნეტის გარეშე მუშაობს. დოკუმენტები არსად იტვირთება.",
+      privLink: "კონფიდენციალურობის პოლიტიკა"
+    },
+    ru: {
+      tagline: "Быстрый PDF-ридер и редактор",
+      lead: "Большие PDF открываются мгновенно. Сканируйте, подписывайте, делайте пометки и редактируйте документы прямо в телефоне: без аккаунта и без интернета.",
+      cta: "Скачать в Google Play", free: "Бесплатно • Android 7.0+",
+      featTitle: "Всё для работы с PDF", featSub: "Одно маленькое быстрое приложение вместо пяти.",
+      f: [
+        ["Мгновенное открытие", "Все PDF телефона в одном списке. Поиск, сортировка, избранное и прогресс чтения."],
+        ["Сканер документов", "Сканирование камерой с автоматическими краями и удалением теней, сохранение в PDF."],
+        ["Подпись и формы", "Подписывайте пальцем, добавляйте дату и заполняйте PDF-формы за секунды."],
+        ["Пометки", "Ручка, маркер и текстовые заметки на любой странице."],
+        ["Текст с фото (OCR)", "Копируйте текст со сканов и фото на русском, английском и грузинском."],
+        ["Все инструменты PDF", "Объединение, разделение, сжатие, поворот, порядок страниц, JPG ↔ PDF."],
+        ["Пароли", "Открывайте защищённые PDF, ставьте и снимайте пароль."],
+        ["Печать и отправка", "Печать на любом принтере, отправка файлов и отдельных страниц."],
+        ["Бережно к глазам", "Тёмная тема, Eye Comfort, полный экран и чтение вслух. 11 языков."]
+      ],
+      privTitle: "Ваши файлы остаются в телефоне",
+      privText: "Jet PDF работает без интернета. Документы никуда не загружаются.",
+      privLink: "Политика конфиденциальности"
+    }
+  };
+
+  function apply(lang) {
+    const t = T[lang] || T.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+    const box = document.getElementById("features");
+    box.innerHTML = "";
+    t.f.forEach(([title, text], i) => {
+      const [icon, bg] = FEATURES[i];
+      const card = document.createElement("div");
+      card.className = "feature";
+      card.innerHTML = '<div class="ic"></div><h3></h3><p></p>';
+      card.querySelector(".ic").textContent = icon;
+      card.querySelector(".ic").style.background = bg;
+      card.querySelector("h3").textContent = title;
+      card.querySelector("p").textContent = text;
+      box.appendChild(card);
+    });
+    document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+    try { localStorage.setItem("jetpdf_lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let start = "en";
+  try { start = localStorage.getItem("jetpdf_lang") || ""; } catch (e) { start = ""; }
+  if (!T[start]) {
+    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+    start = T[nav] ? nav : "en";
+  }
+  apply(start);
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dagu: Kids ABC &amp; 123 – NOZIKSTUDIO</title>
+<meta name="description" content="Feed the hungry monster! Colors, shapes, numbers, letters and counting for kids aged 2–6, in 5 languages.">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="Dagu: Kids ABC & 123">
+<meta property="og:description" content="Feed the hungry monster! Colors, shapes, numbers, letters and counting for kids aged 2–6.">
+<meta property="og:image" content="https://nozikstudio.github.io/dagu/img/dagu.webp">
+<style>
+:root{--ink:#2b1d6b;--soft:#6a5aa8;--violet:#7b4dff;--pink:#ff5fa8;--yellow:#ffc928;--green:#2fcf86;--sky:#3fb6ff;--bg:#f6f1ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito","Baloo 2","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
+a{color:var(--violet)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px;border-radius:12px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{border:0;background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:7px 11px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 rgba(43,29,107,.12)}
+.langs button.on{background:var(--violet);color:#fff}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,#8f6bff 0%,#b36bff 45%,#ff7cc0 100%);border-radius:36px;color:#fff;padding:46px 28px 40px;margin-top:6px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero:before{width:340px;height:340px;right:-90px;top:-120px}
+.hero:after{width:220px;height:220px;left:-80px;bottom:-110px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 14px;font-weight:900;text-shadow:0 4px 0 rgba(43,29,107,.18)}
+.hero p.tag{font-size:clamp(17px,2.2vw,21px);margin:0 0 24px;max-width:520px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.play{display:inline-flex;align-items:center;gap:12px;background:#1b1240;color:#fff;text-decoration:none;padding:12px 22px 12px 16px;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.play svg{width:30px;height:30px;flex:none}
+.play small{display:block;font-size:12px;opacity:.85;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.play b{display:block;font-size:20px;line-height:1.1}
+.stage{position:relative;height:360px}
+.stage .main{position:absolute;left:50%;top:50%;width:300px;transform:translate(-50%,-50%);animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(43,29,107,.3))}
+.stage .mini{position:absolute;width:92px;filter:drop-shadow(0 8px 8px rgba(43,29,107,.25));animation:bob 3.6s ease-in-out infinite}
+.stage .m1{left:0;top:8px;animation-delay:-.8s}.stage .m2{right:0;top:30px;animation-delay:-1.6s}
+.stage .m3{left:10px;bottom:0;animation-delay:-2.2s}.stage .m4{right:8px;bottom:10px;animation-delay:-.3s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* sections */
+section{padding:56px 0 8px}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-weight:900;text-align:center}
+.sub{text-align:center;color:var(--soft);font-weight:700;margin:0 auto 30px;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border-radius:26px;padding:22px 20px;box-shadow:0 6px 0 rgba(43,29,107,.08);border-top:8px solid var(--c,var(--violet))}
+.card .ic{font-size:34px;line-height:1;display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--cb,#efe8ff);margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:19px;font-weight:900}
+.card p{margin:0;color:var(--soft);font-weight:600;font-size:15px}
+.c1{--c:var(--pink);--cb:#ffe3f0}.c2{--c:var(--sky);--cb:#e0f3ff}.c3{--c:var(--yellow);--cb:#fff4cf}.c4{--c:var(--green);--cb:#dcf8eb}
+.c5{--c:var(--violet);--cb:#efe8ff}.c6{--c:#ff8a3d;--cb:#ffead9}.c7{--c:#22c3c3;--cb:#d9f7f7}.c8{--c:#ff5f6d;--cb:#ffe2e4}
+
+/* screenshots */
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots img{flex:none;width:216px;height:384px;object-fit:cover;border-radius:26px;border:6px solid #fff;box-shadow:0 8px 0 rgba(43,29,107,.1);scroll-snap-align:center;background:#e9e2ff}
+
+/* colors strip */
+.skins{display:flex;justify-content:center;gap:clamp(6px,2vw,22px);flex-wrap:wrap;margin-top:6px}
+.skins img{width:clamp(70px,14vw,120px);animation:bob 3.2s ease-in-out infinite}
+.skins img:nth-child(2){animation-delay:-.6s}.skins img:nth-child(3){animation-delay:-1.2s}.skins img:nth-child(4){animation-delay:-1.8s}.skins img:nth-child(5){animation-delay:-2.4s}
+
+/* parents */
+.parents{background:#fff;border-radius:32px;padding:34px 28px;box-shadow:0 6px 0 rgba(43,29,107,.08);display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+.parents h2{grid-column:1/-1;text-align:left}
+.parents p.sub{grid-column:1/-1;text-align:left;margin:0 0 14px}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:700;padding:8px 0}
+.tick span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px}
+
+/* cta */
+.cta{text-align:center;background:linear-gradient(135deg,#ffd84d,#ff9f43);border-radius:32px;padding:40px 24px;margin-top:56px;color:#3a2200}
+.cta h2{color:#3a2200}
+.cta img{width:130px;margin-top:-90px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.2))}
+
+footer{padding:40px 0 50px;text-align:center;color:var(--soft);font-weight:700;font-size:15px}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
+footer a{font-weight:800}
+.more{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 16px;text-decoration:none;box-shadow:0 4px 0 rgba(43,29,107,.08);margin:6px 0 16px;color:var(--ink)}
+
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:30px 20px 34px}
+  .hero p.tag{margin-left:auto;margin-right:auto}.chips{justify-content:center}
+  .stage{height:280px;order:-1}.stage .main{width:220px}.stage .mini{width:70px}
+  .parents{grid-template-columns:1fr;padding:28px 20px}
+  .top{flex-direction:column}
+}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="../"><img src="img/icon-192.png" alt="">NOZIKSTUDIO</a>
+  <nav class="langs" aria-label="Language">
+    <button data-l="ka">ქარ</button><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="es">ES</button><button data-l="de">DE</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1 data-t="title">Dagu: Kids ABC &amp; 123</h1>
+    <p class="tag" data-t="tag"></p>
+    <ul class="chips"><li data-t="chip1"></li><li data-t="chip2"></li><li data-t="chip3"></li></ul>
+    <a class="play" data-play href="https://play.google.com/store/apps/details?id=com.nozikstudio.dagu">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d7fe" d="M7 4.5 26.6 24 7 43.5c-.6-.4-1-1.1-1-2V6.5c0-.9.4-1.6 1-2z"/><path fill="#ffce00" d="m33.2 30.6-6.6-6.6 6.6-6.6 7.9 4.5c2.3 1.3 2.3 3.4 0 4.7z"/><path fill="#ff3a44" d="M33.2 30.6 26.6 24 7 43.5c.7.5 1.8.5 3-.2z"/><path fill="#00f076" d="M33.2 17.4 10 4.7c-1.2-.7-2.3-.7-3-.2L26.6 24z"/></svg>
+      <span><small data-t="get">Get it on</small><b>Google Play</b></span>
+    </a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <img class="mini m1" src="img/dagu-rainbow.webp" alt="">
+    <img class="mini m2" src="img/dagu-pink.webp" alt="">
+    <img class="mini m3" src="img/dagu-green.webp" alt="">
+    <img class="mini m4" src="img/dagu-gold.webp" alt="">
+    <img class="main" src="img/dagu.webp" alt="Dagu">
+  </div>
+</div>
+
+<section>
+  <h2 data-t="learnH"></h2>
+  <p class="sub" data-t="learnS"></p>
+  <div class="grid">
+    <div class="card c1"><div class="ic">🎨</div><h3 data-t="f1h"></h3><p data-t="f1p"></p></div>
+    <div class="card c2"><div class="ic">🔷</div><h3 data-t="f2h"></h3><p data-t="f2p"></p></div>
+    <div class="card c3"><div class="ic">🔢</div><h3 data-t="f3h"></h3><p data-t="f3p"></p></div>
+    <div class="card c4"><div class="ic">🍎</div><h3 data-t="f4h"></h3><p data-t="f4p"></p></div>
+    <div class="card c5"><div class="ic">🔤</div><h3 data-t="f5h"></h3><p data-t="f5p"></p></div>
+    <div class="card c6"><div class="ic">🎁</div><h3 data-t="f6h"></h3><p data-t="f6p"></p></div>
+    <div class="card c7"><div class="ic">🗣️</div><h3 data-t="f7h"></h3><p data-t="f7p"></p></div>
+    <div class="card c8"><div class="ic">😆</div><h3 data-t="f8h"></h3><p data-t="f8p"></p></div>
+  </div>
+</section>
+
+<section>
+  <h2 data-t="shotsH"></h2>
+  <p class="sub" data-t="shotsS"></p>
+  <div class="shots" id="shots"></div>
+</section>
+
+<section>
+  <h2 data-t="skinsH"></h2>
+  <p class="sub" data-t="skinsS"></p>
+  <div class="skins" aria-hidden="true">
+    <img src="img/dagu.webp" alt=""><img src="img/dagu-pink.webp" alt=""><img src="img/dagu-rainbow.webp" alt=""><img src="img/dagu-green.webp" alt=""><img src="img/dagu-gold.webp" alt="">
+  </div>
+</section>
+
+<section>
+  <div class="parents">
+    <h2 data-t="parH"></h2>
+    <p class="sub" data-t="parS"></p>
+    <div class="tick"><span>✓</span><div data-t="p1"></div></div>
+    <div class="tick"><span>✓</span><div data-t="p2"></div></div>
+    <div class="tick"><span>✓</span><div data-t="p3"></div></div>
+    <div class="tick"><span>✓</span><div data-t="p4"></div></div>
+    <div class="tick"><span>✓</span><div data-t="p5"></div></div>
+    <div class="tick"><span>✓</span><div data-t="p6"></div></div>
+  </div>
+</section>
+
+<div class="cta">
+  <img src="img/dagu-rainbow.webp" alt="">
+  <h2 data-t="ctaH"></h2>
+  <p class="sub" style="color:#5a3a00" data-t="ctaS"></p>
+  <a class="play" data-play href="https://play.google.com/store/apps/details?id=com.nozikstudio.dagu">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d7fe" d="M7 4.5 26.6 24 7 43.5c-.6-.4-1-1.1-1-2V6.5c0-.9.4-1.6 1-2z"/><path fill="#ffce00" d="m33.2 30.6-6.6-6.6 6.6-6.6 7.9 4.5c2.3 1.3 2.3 3.4 0 4.7z"/><path fill="#ff3a44" d="M33.2 30.6 26.6 24 7 43.5c.7.5 1.8.5 3-.2z"/><path fill="#00f076" d="M33.2 17.4 10 4.7c-1.2-.7-2.3-.7-3-.2L26.6 24z"/></svg>
+    <span><small data-t="get">Get it on</small><b>Google Play</b></span>
+  </a>
+</div>
+
+<footer>
+  <a class="more" href="../jetpdf/"><span style="font-size:22px">📄</span><span><span data-t="more"></span> <b>Jet PDF</b></span></a>
+  <div class="links">
+    <a href="https://nozikstudio.github.io/dagu-privacy/" data-t="privacy"></a>
+    <a href="mailto:Nozikstudio@gmail.com">Nozikstudio@gmail.com</a>
+  </div>
+  <div>© 2026 NOZIKSTUDIO</div>
+</footer>
+
+</div>
+
+<script>
+var T={
+en:{title:"Dagu: Kids ABC & 123",tag:"Feed the hungry monster and learn colors, shapes, numbers, letters and counting – just by playing!",
+chip1:"Ages 2–6",chip2:"5 languages",chip3:"No in-app purchases",get:"Get it on",
+learnH:"Learning through play",learnS:"Your child feeds Dagu the right candy, shape or cookie – and every correct answer makes him happy.",
+f1h:"Colors",f1p:"12 bright colors, with a color hint for kids who can't read yet.",
+f2h:"Shapes",f2p:"Circle, square, triangle, star, heart, oval and more.",
+f3h:"Numbers",f3p:"Recognise numbers from 1 to 10.",
+f4h:"Counting",f4p:"“Feed Dagu 3 apples!” – Dagu counts every bite out loud.",
+f5h:"Letters",f5p:"The whole alphabet in every language.",
+f6h:"127 gifts",f6p:"A gift every 10 correct answers: hats, glasses, scarves, backgrounds and new colors for Dagu.",
+f7h:"Real voice",f7p:"Every task is spoken aloud – kids learn by listening.",
+f8h:"Tickle Dagu",f8p:"Tap Dagu and he giggles, jumps and spins!",
+shotsH:"Take a look",shotsS:"Big buttons, bright colors and simple tasks for little hands.",
+skinsH:"Dagu changes colors!",skinsS:"Keep playing to unlock new colors for Dagu – pink, green, gold and even rainbow.",
+parH:"For parents",parS:"Made to be calm, safe and simple.",
+p1:"No accounts, no chat, no personal data collected",p2:"No in-app purchases – gifts are earned only by playing",
+p3:"Only child-safe, non-personalised ads – never during a task",p4:"Gentle feedback: no fail screens, no timers, no stress",
+p5:"Works offline",p6:"English, Georgian, Russian, Spanish and German",
+ctaH:"Ready to feed Dagu?",ctaS:"Download for free and turn screen time into learning time!",
+more:"More from NOZIKSTUDIO:",privacy:"Privacy policy"},
+ka:{title:"დაგუ: ანბანი და ციფრები",tag:"აჭამე მშიერ მონსტრს და ისწავლე ფერები, ფიგურები, ციფრები, ასოები და დათვლა – თამაშით!",
+chip1:"2–6 წლისთვის",chip2:"5 ენაზე",chip3:"შიდა შესყიდვების გარეშე",get:"ჩამოტვირთეთ",
+learnH:"სწავლა თამაშით",learnS:"ბავშვი დაგუს სწორ კანფეტს, ფიგურას ან ნამცხვარს აჭმევს – და ყოველი სწორი პასუხი მას ახარებს.",
+f1h:"ფერები",f1p:"12 ნათელი ფერი, ფერის მინიშნებით იმ პატარებისთვის, ვინც ჯერ ვერ კითხულობს.",
+f2h:"ფიგურები",f2p:"წრე, კვადრატი, სამკუთხედი, ვარსკვლავი, გული, ოვალი და სხვა.",
+f3h:"ციფრები",f3p:"ციფრები 1-დან 10-მდე.",
+f4h:"დათვლა",f4p:"„მიეცი დაგუს სამი ვაშლი!“ – დაგუ ყოველ ლუკმას ხმამაღლა ითვლის.",
+f5h:"ასოები",f5p:"მთელი ანბანი ყველა ენაზე.",
+f6h:"127 საჩუქარი",f6p:"ყოველ 10 სწორ პასუხზე საჩუქარი: ქუდები, სათვალეები, შარფები, ფონები და დაგუს ახალი ფერები.",
+f7h:"ნამდვილი ხმა",f7p:"ყველა დავალება ხმამაღლა ისმის – ბავშვი მოსმენით სწავლობს.",
+f8h:"აღიტინე დაგუ",f8p:"შეეხე დაგუს და ის იცინის, ხტება და ტრიალებს!",
+shotsH:"ნახეთ თამაში",shotsS:"დიდი ღილაკები, ნათელი ფერები და მარტივი დავალებები პატარა ხელებისთვის.",
+skinsH:"დაგუ ფერებს იცვლის!",skinsS:"ითამაშე და გახსენი დაგუს ახალი ფერები – ვარდისფერი, მწვანე, ოქროსფერი და ცისარტყელაც კი.",
+parH:"მშობლებისთვის",parS:"შექმნილია მშვიდი, უსაფრთხო და მარტივი.",
+p1:"არანაირი ანგარიში, ჩატი ან პირადი მონაცემების შეგროვება",p2:"შიდა შესყიდვები არ არის – საჩუქრები მხოლოდ თამაშით მოიპოვება",
+p3:"მხოლოდ ბავშვებისთვის უსაფრთხო, არაპერსონალიზებული რეკლამა – არასდროს დავალების დროს",p4:"რბილი შეფასება: არც წაგება, არც ტაიმერი, არც სტრესი",
+p5:"მუშაობს ინტერნეტის გარეშეც",p6:"ქართული, ინგლისური, რუსული, ესპანური და გერმანული",
+ctaH:"მზად ხარ, დაგუს აჭამო?",ctaS:"ჩამოტვირთეთ უფასოდ და ეკრანთან გატარებული დრო სწავლად აქციეთ!",
+more:"NOZIKSTUDIO-ს სხვა აპი:",privacy:"კონფიდენციალურობის პოლიტიკა"},
+ru:{title:"Дагу: Азбука и цифры для детей",tag:"Покорми голодного монстрика и выучи цвета, фигуры, цифры, буквы и счёт – играя!",
+chip1:"Для 2–6 лет",chip2:"5 языков",chip3:"Без покупок в приложении",get:"Доступно в",
+learnH:"Учимся, играя",learnS:"Ребёнок кормит Дагу нужной конфетой, фигурой или печеньем – и каждый правильный ответ радует монстрика.",
+f1h:"Цвета",f1p:"12 ярких цветов с подсказкой для тех, кто ещё не читает.",
+f2h:"Фигуры",f2p:"Круг, квадрат, треугольник, звезда, сердце, овал и другие.",
+f3h:"Цифры",f3p:"Цифры от 1 до 10.",
+f4h:"Счёт",f4p:"«Дай Дагу 3 яблока!» – Дагу вслух считает каждый кусочек.",
+f5h:"Буквы",f5p:"Весь алфавит на каждом языке.",
+f6h:"127 подарков",f6p:"Подарок за каждые 10 правильных ответов: шапки, очки, шарфы, фоны и новые цвета для Дагу.",
+f7h:"Настоящий голос",f7p:"Каждое задание озвучено – ребёнок учится на слух.",
+f8h:"Пощекочи Дагу",f8p:"Нажми на Дагу – он хихикает, прыгает и кружится!",
+shotsH:"Посмотрите",shotsS:"Большие кнопки, яркие цвета и простые задания для маленьких ручек.",
+skinsH:"Дагу меняет цвет!",skinsS:"Играй дальше и открывай новые цвета Дагу – розовый, зелёный, золотой и даже радужный.",
+parH:"Для родителей",parS:"Спокойно, безопасно и просто.",
+p1:"Без аккаунтов и чата, личные данные не собираются",p2:"Без покупок – подарки зарабатываются только игрой",
+p3:"Только безопасная для детей неперсонализированная реклама – никогда во время задания",p4:"Мягкие подсказки: без проигрышей, таймеров и стресса",
+p5:"Работает без интернета",p6:"Английский, грузинский, русский, испанский и немецкий",
+ctaH:"Готовы покормить Дагу?",ctaS:"Скачайте бесплатно и превратите экранное время в обучение!",
+more:"Ещё от NOZIKSTUDIO:",privacy:"Политика конфиденциальности"},
+es:{title:"Dagu: ABC y números para niños",tag:"¡Alimenta al monstruo hambriento y aprende colores, formas, números, letras y a contar jugando!",
+chip1:"De 2 a 6 años",chip2:"5 idiomas",chip3:"Sin compras integradas",get:"Disponible en",
+learnH:"Aprender jugando",learnS:"Tu hijo le da a Dagu el caramelo, la forma o la galleta correcta, y cada acierto lo hace feliz.",
+f1h:"Colores",f1p:"12 colores vivos, con pista de color para quienes aún no leen.",
+f2h:"Formas",f2p:"Círculo, cuadrado, triángulo, estrella, corazón, óvalo y más.",
+f3h:"Números",f3p:"Reconoce los números del 1 al 10.",
+f4h:"Contar",f4p:"«¡Dale 3 manzanas a Dagu!» – Dagu cuenta cada bocado en voz alta.",
+f5h:"Letras",f5p:"Todo el alfabeto en cada idioma.",
+f6h:"127 regalos",f6p:"Un regalo cada 10 aciertos: gorros, gafas, bufandas, fondos y nuevos colores para Dagu.",
+f7h:"Voz real",f7p:"Cada tarea se escucha en voz alta: los niños aprenden escuchando.",
+f8h:"Hazle cosquillas",f8p:"¡Toca a Dagu y se ríe, salta y da vueltas!",
+shotsH:"Échale un vistazo",shotsS:"Botones grandes, colores vivos y tareas sencillas para manos pequeñas.",
+skinsH:"¡Dagu cambia de color!",skinsS:"Sigue jugando y desbloquea nuevos colores: rosa, verde, dorado ¡y hasta arcoíris!",
+parH:"Para padres",parS:"Pensado para ser tranquilo, seguro y sencillo.",
+p1:"Sin cuentas ni chat; no se recogen datos personales",p2:"Sin compras: los regalos solo se ganan jugando",
+p3:"Solo anuncios aptos para niños y no personalizados, nunca durante una tarea",p4:"Respuestas amables: sin pantallas de error, sin temporizadores, sin estrés",
+p5:"Funciona sin conexión",p6:"Inglés, georgiano, ruso, español y alemán",
+ctaH:"¿Listo para alimentar a Dagu?",ctaS:"¡Descárgalo gratis y convierte el tiempo de pantalla en aprendizaje!",
+more:"Más de NOZIKSTUDIO:",privacy:"Política de privacidad"},
+de:{title:"Dagu: ABC & Zahlen für Kinder",tag:"Füttere das hungrige Monster und lerne Farben, Formen, Zahlen, Buchstaben und Zählen – spielerisch!",
+chip1:"2–6 Jahre",chip2:"5 Sprachen",chip3:"Keine In-App-Käufe",get:"Jetzt bei",
+learnH:"Spielend lernen",learnS:"Dein Kind füttert Dagu mit dem richtigen Bonbon, der richtigen Form oder dem richtigen Keks – jede richtige Antwort macht ihn glücklich.",
+f1h:"Farben",f1p:"12 leuchtende Farben, mit Farbhinweis für Kinder, die noch nicht lesen.",
+f2h:"Formen",f2p:"Kreis, Quadrat, Dreieck, Stern, Herz, Oval und mehr.",
+f3h:"Zahlen",f3p:"Zahlen von 1 bis 10 erkennen.",
+f4h:"Zählen",f4p:"„Gib Dagu 3 Äpfel!“ – Dagu zählt jeden Bissen laut mit.",
+f5h:"Buchstaben",f5p:"Das ganze Alphabet in jeder Sprache.",
+f6h:"127 Geschenke",f6p:"Alle 10 richtigen Antworten ein Geschenk: Mützen, Brillen, Schals, Hintergründe und neue Farben für Dagu.",
+f7h:"Echte Stimme",f7p:"Jede Aufgabe wird vorgesprochen – Kinder lernen durch Zuhören.",
+f8h:"Kitzle Dagu",f8p:"Tippe auf Dagu – er kichert, hüpft und dreht sich!",
+shotsH:"Schau mal rein",shotsS:"Große Knöpfe, leuchtende Farben und einfache Aufgaben für kleine Hände.",
+skinsH:"Dagu wechselt die Farbe!",skinsS:"Weiterspielen und neue Farben freischalten – rosa, grün, gold und sogar Regenbogen.",
+parH:"Für Eltern",parS:"Ruhig, sicher und einfach gemacht.",
+p1:"Keine Konten, kein Chat, keine Erhebung persönlicher Daten",p2:"Keine In-App-Käufe – Geschenke gibt es nur durchs Spielen",
+p3:"Nur kindgerechte, nicht personalisierte Werbung – nie während einer Aufgabe",p4:"Sanftes Feedback: keine Fehlerbildschirme, keine Timer, kein Stress",
+p5:"Funktioniert offline",p6:"Englisch, Georgisch, Russisch, Spanisch und Deutsch",
+ctaH:"Bereit, Dagu zu füttern?",ctaS:"Kostenlos laden und Bildschirmzeit in Lernzeit verwandeln!",
+more:"Mehr von NOZIKSTUDIO:",privacy:"Datenschutzerklärung"}
+};
+var SH=["menu","colors","counting","gift","wardrobe"];
+var PLAY="https://play.google.com/store/apps/details?id=com.nozikstudio.dagu";
+function setLang(l){
+  if(!T[l])l="en";var d=T[l];
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(d[k]!=null)e.textContent=d[k];});
+  document.querySelectorAll(".langs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===l);});
+  document.querySelectorAll("[data-play]").forEach(function(a){a.href=PLAY+"&hl="+l;});
+  document.getElementById("shots").innerHTML=SH.map(function(s){return '<img loading="lazy" src="img/'+l+'-'+s+'.webp" alt="'+d.title+'" width="216" height="384">';}).join("");
+  document.title=d.title+" – NOZIKSTUDIO";
+  try{localStorage.setItem("dagu_site_lang",l)}catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-l"))};});
+var start="en";
+try{var q=new URLSearchParams(location.search).get("lang");var s=localStorage.getItem("dagu_site_lang");
+  var n=(navigator.language||"en").slice(0,2).toLowerCase();start=(q&&T[q])?q:(s&&T[s])?s:(T[n]?n:"en");}catch(e){}
+setLang(start);
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOZIKSTUDIO – games and apps</title>
-<meta name="description" content="NOZIKSTUDIO makes friendly games and useful apps for Android: Dagu: Kids ABC & 123 and Jet PDF.">
+<meta name="description" content="NOZIKSTUDIO makes friendly games and useful apps for Android: Zombie Bonk, Dagu: Kids ABC & 123 and Jet PDF.">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="NOZIKSTUDIO">
 <meta property="og:image" content="https://nozikstudio.github.io/studio-logo.webp">
@@ -42,6 +42,12 @@ h2{font-size:clamp(24px,3.6vw,34px);font-weight:900;text-align:center;margin:50p
 .btn.play svg{width:20px;height:20px}
 .dagu{--c:#7b4dff;--cb:#efe8ff;--cc:#5b34d6;border-top:8px solid #ff7cc0}
 .jet{--c:#ff4b3a;--cb:#ffe7e3;--cc:#c92a1b;border-top:8px solid #ff9f1a}
+.zb{--c:#58a813;--cb:#eaf9d9;--cc:#3b7a06;border-top:8px solid #ff9a1f;grid-column:1/-1;display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center}
+.zb .body{display:flex;flex-direction:column;gap:14px;height:100%}
+.zb .pic{position:relative;display:block;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(20,24,58,.18)}
+.zb .pic img{display:block;width:100%;height:auto;transition:transform .3s}
+.zb .pic:hover img{transform:scale(1.04)}
+.badge{display:inline-block;background:#ff9a1f;color:#3a1500;font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .soon{grid-column:1/-1;text-align:center;border:3px dashed #c9d3f5;border-radius:30px;padding:26px;color:var(--soft);font-weight:800}
 .soon span:first-child{font-size:30px;display:block;margin-bottom:4px}
 
@@ -49,7 +55,7 @@ h2{font-size:clamp(24px,3.6vw,34px);font-weight:900;text-align:center;margin:50p
 .about h2{margin:0 0 8px}.about p{margin:0 auto;max-width:620px;color:var(--soft);font-weight:700}
 footer{padding:36px 0 46px;text-align:center;color:var(--soft);font-weight:700;font-size:15px}
 footer a{font-weight:800}
-@media (max-width:760px){.apps{grid-template-columns:1fr}.top{justify-content:center}}
+@media (max-width:760px){.apps{grid-template-columns:1fr}.zb{grid-template-columns:1fr}.zb .pic{order:-1}.top{justify-content:center}}
 </style>
 </head>
 <body>
@@ -65,6 +71,20 @@ footer a{font-weight:800}
 <h2 data-t="appsH"></h2>
 <div class="apps">
 
+  <article class="app zb">
+    <div class="body">
+      <div class="head"><img class="icon" src="zombie-bonk/icon.png" alt="Zombie Bonk">
+        <div><h3>Zombie Bonk <span class="badge" data-t="newB"></span></h3><div class="kind" data-t="zbK"></div></div></div>
+      <p data-t="zbP"></p>
+      <ul class="chips"><li data-t="zbC1"></li><li data-t="zbC2"></li><li data-t="zbC3"></li></ul>
+      <div class="btns">
+        <a class="btn main" href="zombie-bonk/" data-t="more"></a>
+        <a class="btn play" data-play="com.nozikstudio.zombiebonk" href="https://play.google.com/store/apps/details?id=com.nozikstudio.zombiebonk"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d7fe" d="M7 4.5 26.6 24 7 43.5c-.6-.4-1-1.1-1-2V6.5c0-.9.4-1.6 1-2z"/><path fill="#ffce00" d="m33.2 30.6-6.6-6.6 6.6-6.6 7.9 4.5c2.3 1.3 2.3 3.4 0 4.7z"/><path fill="#ff3a44" d="M33.2 30.6 26.6 24 7 43.5c.7.5 1.8.5 3-.2z"/><path fill="#00f076" d="M33.2 17.4 10 4.7c-1.2-.7-2.3-.7-3-.2L26.6 24z"/></svg>Google Play</a>
+      </div>
+    </div>
+    <a class="pic" href="zombie-bonk/"><img src="zombie-bonk/img/feature.webp" alt="Zombie Bonk"></a>
+  </article>
+
   <article class="app dagu">
     <div class="head"><img class="icon" src="dagu/img/icon-192.png" alt="Dagu">
       <div><h3 data-t="daguT"></h3><div class="kind" data-t="daguK"></div></div></div>
@@ -72,7 +92,7 @@ footer a{font-weight:800}
     <ul class="chips"><li data-t="daguC1"></li><li data-t="daguC2"></li><li data-t="daguC3"></li></ul>
     <div class="btns">
       <a class="btn main" href="dagu/" data-t="more"></a>
-      <a class="btn play" data-play href="https://play.google.com/store/apps/details?id=com.nozikstudio.dagu"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d7fe" d="M7 4.5 26.6 24 7 43.5c-.6-.4-1-1.1-1-2V6.5c0-.9.4-1.6 1-2z"/><path fill="#ffce00" d="m33.2 30.6-6.6-6.6 6.6-6.6 7.9 4.5c2.3 1.3 2.3 3.4 0 4.7z"/><path fill="#ff3a44" d="M33.2 30.6 26.6 24 7 43.5c.7.5 1.8.5 3-.2z"/><path fill="#00f076" d="M33.2 17.4 10 4.7c-1.2-.7-2.3-.7-3-.2L26.6 24z"/></svg>Google Play</a>
+      <a class="btn play" data-play="com.nozikstudio.dagu" href="https://play.google.com/store/apps/details?id=com.nozikstudio.dagu"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d7fe" d="M7 4.5 26.6 24 7 43.5c-.6-.4-1-1.1-1-2V6.5c0-.9.4-1.6 1-2z"/><path fill="#ffce00" d="m33.2 30.6-6.6-6.6 6.6-6.6 7.9 4.5c2.3 1.3 2.3 3.4 0 4.7z"/><path fill="#ff3a44" d="M33.2 30.6 26.6 24 7 43.5c.7.5 1.8.5 3-.2z"/><path fill="#00f076" d="M33.2 17.4 10 4.7c-1.2-.7-2.3-.7-3-.2L26.6 24z"/></svg>Google Play</a>
     </div>
   </article>
 
@@ -100,7 +120,8 @@ footer a{font-weight:800}
 
 <script>
 var T={
-en:{tag:"Friendly games and useful apps for Android.",appsH:"Our apps",
+en:{newB:"New!",zbK:"Funny 3D zombie game",zbP:"Pull, aim and BONK cute cartoon zombies with a slingshot – tomatoes, boots, bowling balls and even a sniper rifle!",zbC1:"6 languages",zbC2:"Leaderboards",zbC3:"Free",
+tag:"Friendly games and useful apps for Android.",appsH:"Our apps",
 daguT:"Dagu: Kids ABC & 123",daguK:"Learning game for kids",daguP:"Feed the hungry monster and learn colors, shapes, numbers, letters and counting – just by playing.",
 daguC1:"Ages 2–6",daguC2:"5 languages",daguC3:"No in-app purchases",
 jetK:"PDF reader & editor",jetP:"A fast, simple app to open, read and work with PDF files on your phone.",
@@ -108,7 +129,8 @@ jetC1:"Fast",jetC2:"Easy to use",jetC3:"Free",
 more:"Learn more",soon:"More apps are on the way!",
 aboutH:"About us",aboutP:"NOZIKSTUDIO is a small independent studio from Georgia. We make simple, beautiful and safe apps that people of all ages enjoy using.",
 contact:"Contact:"},
-ka:{tag:"მეგობრული თამაშები და სასარგებლო აპები Android-ისთვის.",appsH:"ჩვენი აპები",
+ka:{newB:"ახალი!",zbK:"სასაცილო 3D თამაში ზომბებით",zbP:"მოქაჩე, დაუმიზნე და დაუბონკე საყვარელ ზომბებს შურდულით – პომიდვრით, ჩექმით, ბოულინგის ბურთით და სნაიპერითაც კი!",zbC1:"6 ენაზე",zbC2:"რეიტინგი",zbC3:"უფასო",
+tag:"მეგობრული თამაშები და სასარგებლო აპები Android-ისთვის.",appsH:"ჩვენი აპები",
 daguT:"დაგუ: ანბანი და ციფრები",daguK:"საგანმანათლებლო თამაში ბავშვებისთვის",daguP:"აჭამე მშიერ მონსტრს და ისწავლე ფერები, ფიგურები, ციფრები, ასოები და დათვლა – თამაშით.",
 daguC1:"2–6 წლისთვის",daguC2:"5 ენაზე",daguC3:"შიდა შესყიდვების გარეშე",
 jetK:"PDF წამკითხველი და რედაქტორი",jetP:"სწრაფი და მარტივი აპი PDF ფაილების გასახსნელად, წასაკითხად და სამუშაოდ ტელეფონზე.",
@@ -116,7 +138,8 @@ jetC1:"სწრაფი",jetC2:"მარტივი",jetC3:"უფასო"
 more:"დაწვრილებით",soon:"ახალი აპები მალე!",
 aboutH:"ჩვენ შესახებ",aboutP:"NOZIKSTUDIO პატარა დამოუკიდებელი სტუდიაა საქართველოდან. ვქმნით მარტივ, ლამაზ და უსაფრთხო აპებს, რომლებიც ყველა ასაკის ადამიანს მოსწონს.",
 contact:"კონტაქტი:"},
-ru:{tag:"Добрые игры и полезные приложения для Android.",appsH:"Наши приложения",
+ru:{newB:"Новинка!",zbK:"Весёлая 3D-игра с зомби",zbP:"Тяни, целься и делай БОНК милым мультяшным зомби из рогатки – помидорами, сапогами, шаром для боулинга и даже снайперкой!",zbC1:"6 языков",zbC2:"Рейтинг",zbC3:"Бесплатно",
+tag:"Добрые игры и полезные приложения для Android.",appsH:"Наши приложения",
 daguT:"Дагу: Азбука и цифры для детей",daguK:"Обучающая игра для детей",daguP:"Покорми голодного монстрика и выучи цвета, фигуры, цифры, буквы и счёт – играя.",
 daguC1:"Для 2–6 лет",daguC2:"5 языков",daguC3:"Без покупок",
 jetK:"Просмотр и редактор PDF",jetP:"Быстрое и простое приложение, чтобы открывать, читать и работать с PDF на телефоне.",
@@ -124,7 +147,8 @@ jetC1:"Быстро",jetC2:"Просто",jetC3:"Бесплатно",
 more:"Подробнее",soon:"Скоро новые приложения!",
 aboutH:"О нас",aboutP:"NOZIKSTUDIO – небольшая независимая студия из Грузии. Мы делаем простые, красивые и безопасные приложения для людей любого возраста.",
 contact:"Контакт:"},
-es:{tag:"Juegos amables y apps útiles para Android.",appsH:"Nuestras apps",
+es:{newB:"¡Nuevo!",zbK:"Divertido juego 3D de zombis",zbP:"Tira, apunta y haz BONK a adorables zombis con el tirachinas: tomates, botas, bolas de bolos ¡y hasta un rifle de francotirador!",zbC1:"6 idiomas",zbC2:"Clasificación",zbC3:"Gratis",
+tag:"Juegos amables y apps útiles para Android.",appsH:"Nuestras apps",
 daguT:"Dagu: ABC y números para niños",daguK:"Juego educativo para niños",daguP:"Alimenta al monstruo hambriento y aprende colores, formas, números, letras y a contar jugando.",
 daguC1:"De 2 a 6 años",daguC2:"5 idiomas",daguC3:"Sin compras",
 jetK:"Lector y editor de PDF",jetP:"Una app rápida y sencilla para abrir, leer y trabajar con archivos PDF en tu móvil.",
@@ -132,7 +156,8 @@ jetC1:"Rápida",jetC2:"Sencilla",jetC3:"Gratis",
 more:"Más información",soon:"¡Pronto, más apps!",
 aboutH:"Sobre nosotros",aboutP:"NOZIKSTUDIO es un pequeño estudio independiente de Georgia. Creamos apps sencillas, bonitas y seguras para personas de todas las edades.",
 contact:"Contacto:"},
-de:{tag:"Freundliche Spiele und nützliche Apps für Android.",appsH:"Unsere Apps",
+de:{newB:"Neu!",zbK:"Lustiges 3D-Zombiespiel",zbP:"Zieh, ziel und BONK niedliche Cartoon-Zombies mit der Schleuder – Tomaten, Stiefel, Bowlingkugeln und sogar ein Scharfschützengewehr!",zbC1:"6 Sprachen",zbC2:"Bestenlisten",zbC3:"Kostenlos",
+tag:"Freundliche Spiele und nützliche Apps für Android.",appsH:"Unsere Apps",
 daguT:"Dagu: ABC & Zahlen für Kinder",daguK:"Lernspiel für Kinder",daguP:"Füttere das hungrige Monster und lerne Farben, Formen, Zahlen, Buchstaben und Zählen – spielerisch.",
 daguC1:"2–6 Jahre",daguC2:"5 Sprachen",daguC3:"Keine Käufe",
 jetK:"PDF-Reader & Editor",jetP:"Eine schnelle, einfache App, um PDF-Dateien auf dem Handy zu öffnen, zu lesen und zu bearbeiten.",
@@ -141,13 +166,13 @@ more:"Mehr erfahren",soon:"Weitere Apps folgen bald!",
 aboutH:"Über uns",aboutP:"NOZIKSTUDIO ist ein kleines unabhängiges Studio aus Georgien. Wir machen einfache, schöne und sichere Apps für Menschen jeden Alters.",
 contact:"Kontakt:"}
 };
-var PLAY="https://play.google.com/store/apps/details?id=com.nozikstudio.dagu";
+var PLAY="https://play.google.com/store/apps/details?id=";
 function setLang(l){
   if(!T[l])l="en";var d=T[l];document.documentElement.lang=l;
   document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(d[k]!=null)e.textContent=d[k];});
   document.querySelectorAll(".langs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===l);});
-  document.querySelectorAll("[data-play]").forEach(function(a){a.href=PLAY+"&hl="+l;});
-  document.querySelectorAll('a[href^="dagu/"]').forEach(function(a){a.href="dagu/?lang="+l;});
+  document.querySelectorAll("[data-play]").forEach(function(a){a.href=PLAY+a.getAttribute("data-play")+"&hl="+l;});
+  document.querySelectorAll('a[href^="dagu/"],a[href^="zombie-bonk/"]').forEach(function(a){a.href=a.getAttribute("href").split("?")[0]+"?lang="+l;});
   try{localStorage.setItem("dagu_site_lang",l)}catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-l"))};});

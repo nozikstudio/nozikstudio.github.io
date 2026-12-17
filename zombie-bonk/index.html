@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zombie Bonk: Slingshot Fun | NOZIKSTUDIO</title>
+<meta name="description" content="Zombie Bonk is a funny 3D slingshot game for Android: pull, aim and BONK cute cartoon zombies with tomatoes, boots, bowling balls and a sniper rifle. Free, works offline.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Zombie Bonk: Slingshot Fun">
+<meta property="og:description" content="Pull, aim and BONK cute cartoon zombies! Free for Android.">
+<meta property="og:image" content="https://nozikstudio.github.io/zombie-bonk/img/feature.webp">
+<meta name="theme-color" content="#1a0f2e">
+<style>
+:root{--night:#150b26;--deep:#22113f;--card:#2b1650;--line:rgba(255,255,255,.09);--green:#8be02f;--orange:#ff9a1f;--txt:#f4efff;--soft:#bcb0dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito","Segoe UI Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Georgian",sans-serif;color:var(--txt);background:var(--night);line-height:1.55}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:18px 0 80px;
+  background:radial-gradient(260px 260px at 82% 14%,rgba(255,244,214,.55),rgba(255,244,214,.12) 45%,transparent 70%),
+    radial-gradient(700px 420px at 10% 100%,rgba(139,224,47,.18),transparent 70%),
+    linear-gradient(180deg,#2a1452 0%,#1d0f38 60%,var(--night) 100%)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%23150b26' d='M0 70 Q60 40 120 66 T240 60 T360 72 T480 52 T600 70 T720 56 T840 74 T960 50 T1080 68 T1200 58 V120 H0Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.studio{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;opacity:.85;font-size:15px}
+.studio img{width:30px;height:30px;border-radius:9px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:800;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer}
+.langs button.on{background:var(--green);border-color:var(--green);color:#1a2a05}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;margin-top:34px;position:relative;z-index:2}
+.logo{width:min(440px,100%);filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.tagline{font-size:clamp(22px,3.2vw,30px);font-weight:900;margin:16px 0 8px;color:var(--orange)}
+.lead{font-size:17px;color:var(--soft);margin:0 0 24px;max-width:520px;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.gp{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:#000;color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 20px 10px 14px;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.gp:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(139,224,47,.35)}
+.gp svg{width:30px;height:30px;flex:none}
+.gp small{display:block;font-size:11px;letter-spacing:.4px;opacity:.8;text-transform:uppercase;font-weight:700;line-height:1.1}
+.gp b{display:block;font-size:21px;line-height:1.15;font-weight:800}
+.free{font-weight:800;color:var(--green);font-size:15px}
+.phones{position:relative;height:500px}
+.phone{position:absolute;width:236px;border-radius:30px;padding:7px;background:#0d0718;box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.07)}
+.phone img{border-radius:24px;width:100%;aspect-ratio:9/16;object-fit:cover}
+.phone.a{left:4%;top:44px;transform:rotate(-7deg)}
+.phone.b{right:4%;top:0;transform:rotate(6deg);z-index:1}
+.splat{position:absolute;z-index:3;right:38%;top:8px;background:var(--orange);color:#3a1500;font-weight:900;font-size:22px;padding:10px 16px;border-radius:16px;transform:rotate(-10deg);box-shadow:0 8px 0 #b85d00,0 16px 30px rgba(0,0,0,.4);animation:pop 2.6s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(-6deg) scale(1.1)}}
+
+/* sections */
+section{padding:60px 0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;text-align:center;margin:0 0 8px}
+.sub{text-align:center;color:var(--soft);margin:0 auto 34px;max-width:560px;font-weight:600}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:linear-gradient(160deg,var(--card),#21103d);border:1px solid var(--line);border-radius:24px;padding:22px;transition:transform .2s}
+.feat:hover{transform:translateY(-4px)}
+.feat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:27px;margin-bottom:12px;background:rgba(139,224,47,.13)}
+.feat:nth-child(even) .ic{background:rgba(255,154,31,.15)}
+.feat h3{margin:0 0 6px;font-size:19px;font-weight:900}
+.feat p{margin:0;color:var(--soft);font-size:15px;font-weight:600}
+
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--card) transparent}
+.shots img{flex:none;width:210px;aspect-ratio:9/16;border-radius:20px;scroll-snap-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45);background:var(--card)}
+
+.arts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.arts img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .25s}
+.arts img:hover{transform:scale(1.03) rotate(-1deg)}
+
+.ny{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;border-radius:32px;padding:30px;
+  background:radial-gradient(500px 260px at 90% 0%,rgba(140,200,255,.28),transparent 70%),linear-gradient(135deg,#123063,#1b1446 70%);border:1px solid rgba(160,210,255,.2);position:relative;overflow:hidden}
+.ny .pics{display:flex;gap:12px}
+.ny .pics img{width:50%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.ny .pics img:last-child{transform:translateY(22px)}
+.ny h2{text-align:left}
+.ny p{color:#d6e6ff;font-weight:700;font-size:17px;margin:0}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 60%,transparent),radial-gradient(2px 2px at 70% 20%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff 60%,transparent),radial-gradient(2px 2px at 85% 60%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff 60%,transparent),radial-gradient(2px 2px at 10% 85%,#fff 60%,transparent);background-size:240px 240px;opacity:.55;animation:snow 9s linear infinite}
+@keyframes snow{to{background-position:0 240px,0 240px,0 240px,0 240px,0 240px,0 240px}}
+
+.final{text-align:center;border-radius:32px;padding:40px 24px;background:radial-gradient(500px 240px at 50% 0%,rgba(139,224,47,.22),transparent 70%),var(--deep);border:1px solid var(--line)}
+.final img.icon{width:96px;height:96px;border-radius:24px;margin:0 auto 14px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.final .cta{justify-content:center;margin-top:20px}
+footer{padding:36px 0 46px;text-align:center;color:var(--soft);font-weight:700;font-size:15px}
+footer a{font-weight:800;color:var(--green)}
+footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+
+@media (max-width:860px){
+  .hgrid{grid-template-columns:1fr;text-align:center}
+  .logo{margin:0 auto}.lead{margin-left:auto;margin-right:auto}.cta{justify-content:center}
+  .phones{height:420px;max-width:440px;margin:0 auto}.phone{width:200px}
+  .feats{grid-template-columns:1fr 1fr}.arts{grid-template-columns:1fr 1fr}
+  .ny{grid-template-columns:1fr;text-align:center}.ny h2{text-align:center}
+  .top{justify-content:center}
+}
+@media (max-width:520px){.feats{grid-template-columns:1fr}.phones{height:360px}.phone{width:168px}.splat{font-size:18px;right:30%}.shots img{width:180px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="studio" href="../" data-home><img src="../studio-logo.webp" alt="">NOZIKSTUDIO</a>
+      <nav class="langs" aria-label="Language"><button data-l="ka">ქარ</button><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="es">ES</button><button data-l="tr">TR</button><button data-l="de">DE</button></nav>
+    </div>
+    <div class="hgrid">
+      <div>
+        <h1 style="margin:0"><img class="logo" src="img/logo.webp" alt="Zombie Bonk"></h1>
+        <p class="tagline" data-t="tagline"></p>
+        <p class="lead" data-t="lead"></p>
+        <div class="cta">
+          <a class="gp" data-play href="https://play.google.com/store/apps/details?id=com.nozikstudio.zombiebonk"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d7fe" d="M7 4.5 26.6 24 7 43.5c-.6-.4-1-1.1-1-2V6.5c0-.9.4-1.6 1-2z"/><path fill="#ffce00" d="m33.2 30.6-6.6-6.6 6.6-6.6 7.9 4.5c2.3 1.3 2.3 3.4 0 4.7z"/><path fill="#ff3a44" d="M33.2 30.6 26.6 24 7 43.5c.7.5 1.8.5 3-.2z"/><path fill="#00f076" d="M33.2 17.4 10 4.7c-1.2-.7-2.3-.7-3-.2L26.6 24z"/></svg><span><small data-t="getit"></small><b>Google Play</b></span></a>
+          <span class="free" data-t="free"></span>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="phone a"><img src="img/tomato.webp" alt=""></div>
+        <div class="phone b"><img data-shot="2" src="img/shots/en/2.webp" alt=""></div>
+        <div class="splat">BONK!</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2 data-t="featH"></h2>
+    <p class="sub" data-t="featSub"></p>
+    <div class="feats">
+      <div class="feat"><div class="ic">🎯</div><h3 data-t="f1t"></h3><p data-t="f1p"></p></div>
+      <div class="feat"><div class="ic">🔫</div><h3 data-t="f2t"></h3><p data-t="f2p"></p></div>
+      <div class="feat"><div class="ic">🧟</div><h3 data-t="f3t"></h3><p data-t="f3p"></p></div>
+      <div class="feat"><div class="ic">👹</div><h3 data-t="f4t"></h3><p data-t="f4p"></p></div>
+      <div class="feat"><div class="ic">🏆</div><h3 data-t="f5t"></h3><p data-t="f5p"></p></div>
+      <div class="feat"><div class="ic">☁️</div><h3 data-t="f6t"></h3><p data-t="f6p"></p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <h2 data-t="shotsH"></h2>
+    <p class="sub" data-t="shotsSub"></p>
+    <div class="shots">
+      <img data-shot="1" src="img/shots/en/1.webp" alt="" loading="lazy">
+      <img data-shot="2" src="img/shots/en/2.webp" alt="" loading="lazy">
+      <img data-shot="3" src="img/shots/en/3.webp" alt="" loading="lazy">
+      <img data-shot="4" src="img/shots/en/4.webp" alt="" loading="lazy">
+      <img data-shot="5" src="img/shots/en/5.webp" alt="" loading="lazy">
+      <img data-shot="6" src="img/shots/en/6.webp" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <h2 data-t="artsH"></h2>
+    <p class="sub" data-t="artsSub"></p>
+    <div class="arts">
+      <img src="img/graveyard.webp" alt="" loading="lazy">
+      <img src="img/tomato.webp" alt="" loading="lazy">
+      <img src="img/boss.webp" alt="" loading="lazy">
+      <img src="img/costumes.webp" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="ny">
+      <div class="snow"></div>
+      <div class="pics"><img src="img/ny-snowball.webp" alt="" loading="lazy"><img src="img/ny-tree.webp" alt="" loading="lazy"></div>
+      <div style="position:relative"><h2 data-t="nyH"></h2><p data-t="nyP"></p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="final">
+      <img class="icon" src="icon.png" alt="Zombie Bonk">
+      <h2 data-t="ctaH"></h2>
+      <p class="sub" style="margin-bottom:0" data-t="ctaP"></p>
+      <div class="cta">
+        <a class="gp" data-play href="https://play.google.com/store/apps/details?id=com.nozikstudio.zombiebonk"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d7fe" d="M7 4.5 26.6 24 7 43.5c-.6-.4-1-1.1-1-2V6.5c0-.9.4-1.6 1-2z"/><path fill="#ffce00" d="m33.2 30.6-6.6-6.6 6.6-6.6 7.9 4.5c2.3 1.3 2.3 3.4 0 4.7z"/><path fill="#ff3a44" d="M33.2 30.6 26.6 24 7 43.5c.7.5 1.8.5 3-.2z"/><path fill="#00f076" d="M33.2 17.4 10 4.7c-1.2-.7-2.3-.7-3-.2L26.6 24z"/></svg><span><small data-t="getit"></small><b>Google Play</b></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="links"><a href="privacy.html" data-t="privacy"></a><a href="../" data-home data-t="studio"></a></div>
+  <div><span data-t="contact"></span> <a href="mailto:Nozikstudio@gmail.com">Nozikstudio@gmail.com</a></div>
+  <div style="margin-top:8px">© 2026 NOZIKSTUDIO</div>
+</footer>
+
+<script>
+var T={
+en:{tagline:"Slingshot zombie fun!",lead:"Zombies are coming! Pull, aim and BONK cute cartoon zombies with tomatoes, boots, bowling balls and much more in this hilarious 3D game.",getit:"Get it on",free:"Free · Works offline",
+featH:"Why players love it",featSub:"Easy to start, hard to put down.",
+f1t:"Pull, aim, BONK!",f1p:"One finger is enough: the arc shows exactly where your shot will land.",
+f2t:"Lots of weapons",f2p:"From tomatoes and stones to a pistol, rifle and sniper scope – upgrade them in the Arsenal.",
+f3t:"Crazy zombies",f3p:"Clowns, dogs, bikers, zombies with balloons and shields – each one needs its own trick.",
+f4t:"Giant bosses",f4p:"A huge boss waits every 10 levels. Can you knock it down?",
+f5t:"Global leaderboards",f5p:"Compete with players from all over the world on Google Play Games.",
+f6t:"Cloud save",f6p:"Your progress is saved in the cloud and follows you to a new phone.",
+shotsH:"Take a look",shotsSub:"Bright 3D graphics and funny falls on every hit.",
+artsH:"Meet the zombies",artsSub:"Goofy, clumsy and always hungry – they never give up!",
+nyH:"❄️ Holiday special",nyP:"From December 10 to January 15 tomatoes turn into snowballs, and the zombies get into the holiday spirit!",
+ctaH:"Ready to BONK?",ctaP:"Grab your slingshot and stop the zombie crowd!",
+privacy:"Privacy Policy",studio:"More apps from NOZIKSTUDIO",contact:"Contact:"},
+ka:{tagline:"შურდული და სასაცილო ზომბები!",lead:"ზომბები მოდიან! მოქაჩე, დაუმიზნე და დაუბონკე საყვარელ მულტიპლიკაციურ ზომბებს პომიდვრით, ჩექმით, ბოულინგის ბურთით და კიდევ ბევრით ამ სასაცილო 3D თამაშში.",getit:"ჩამოტვირთე",free:"უფასო · მუშაობს ინტერნეტის გარეშე",
+featH:"რატომ უყვართ მოთამაშეებს",featSub:"დაწყება მარტივია, გაჩერება — ძნელი.",
+f1t:"მოქაჩე, დაუმიზნე, ბონკ!",f1p:"ერთი თითიც საკმარისია: რკალი ზუსტად გაჩვენებს, სად დაეცემა ნასროლი.",
+f2t:"უამრავი იარაღი",f2p:"პომიდვრიდან და ქვიდან პისტოლეტამდე, ავტომატამდე და სნაიპერამდე – გააძლიერე ისინი არსენალში.",
+f3t:"გიჟი ზომბები",f3p:"კლოუნები, ძაღლები, ველოსიპედიანები, ბუშტიანი და ფარიანი ზომბები – თითოეულს თავისი ხრიკი სჭირდება.",
+f4t:"გიგანტი ბოსები",f4p:"ყოველ მე-10 დონეზე უზარმაზარი ბოსი გელოდება. შეძლებ მის წაქცევას?",
+f5t:"მსოფლიო რეიტინგი",f5p:"შეეჯიბრე მოთამაშეებს მთელი მსოფლიოდან Google Play Games-ში.",
+f6t:"შენახვა ღრუბელში",f6p:"პროგრესი ღრუბელში ინახება და ახალ ტელეფონზეც გადაგყვება.",
+shotsH:"ნახე, როგორ გამოიყურება",shotsSub:"ფერადი 3D გრაფიკა და სასაცილო დაცემები ყოველ მოხვედრაზე.",
+artsH:"გაიცანი ზომბები",artsSub:"მოუხეშავები, სასაცილოები და მუდამ მშივრები – არასდროს ნებდებიან!",
+nyH:"❄️ საახალწლო სიურპრიზი",nyP:"10 დეკემბრიდან 15 იანვრამდე პომიდვრები თოვლის გუნდებად იქცევა, ზომბებიც სადღესასწაულო განწყობაზე არიან!",
+ctaH:"მზად ხარ ბონკისთვის?",ctaP:"აიღე შურდული და შეაჩერე ზომბების ბრბო!",
+privacy:"კონფიდენციალურობის პოლიტიკა",studio:"NOZIKSTUDIO-ს სხვა აპები",contact:"კონტაქტი:"},
+ru:{tagline:"Рогатка против смешных зомби!",lead:"Зомби идут! Тяни, целься и делай БОНК милым мультяшным зомби помидорами, сапогами, шаром для боулинга и многим другим в этой весёлой 3D-игре.",getit:"Доступно в",free:"Бесплатно · Работает без интернета",
+featH:"За что игру любят",featSub:"Легко начать – трудно оторваться.",
+f1t:"Тяни, целься, БОНК!",f1p:"Хватит одного пальца: дуга точно покажет, куда попадёт выстрел.",
+f2t:"Куча оружия",f2p:"От помидоров и камней до пистолета, автомата и снайперки – улучшай их в Арсенале.",
+f3t:"Безумные зомби",f3p:"Клоуны, собаки, велосипедисты, зомби с шариками и щитами – к каждому нужен свой подход.",
+f4t:"Огромные боссы",f4p:"Каждые 10 уровней ждёт гигантский босс. Сможешь его свалить?",
+f5t:"Мировой рейтинг",f5p:"Соревнуйся с игроками со всего мира в Google Play Играх.",
+f6t:"Сохранение в облаке",f6p:"Прогресс хранится в облаке и переедет с тобой на новый телефон.",
+shotsH:"Загляни в игру",shotsSub:"Яркая 3D-графика и смешные падения при каждом попадании.",
+artsH:"Познакомься с зомби",artsSub:"Неуклюжие, смешные и вечно голодные – они никогда не сдаются!",
+nyH:"❄️ Новогодний сюрприз",nyP:"С 10 декабря по 15 января помидоры превращаются в снежки, а у зомби – праздничное настроение!",
+ctaH:"Готов к БОНКУ?",ctaP:"Хватай рогатку и останови толпу зомби!",
+privacy:"Политика конфиденциальности",studio:"Другие приложения NOZIKSTUDIO",contact:"Контакт:"},
+es:{tagline:"¡Tirachinas contra zombis graciosos!",lead:"¡Vienen los zombis! Tira, apunta y haz BONK a adorables zombis de dibujos con tomates, botas, bolas de bolos y mucho más en este divertidísimo juego 3D.",getit:"Disponible en",free:"Gratis · Funciona sin conexión",
+featH:"Por qué encanta",featSub:"Fácil de empezar, difícil de dejar.",
+f1t:"¡Tira, apunta y BONK!",f1p:"Basta con un dedo: el arco muestra exactamente dónde caerá tu tiro.",
+f2t:"Montones de armas",f2p:"De tomates y piedras a pistola, rifle y mira de francotirador: mejóralas en el Arsenal.",
+f3t:"Zombis de locura",f3p:"Payasos, perros, ciclistas, zombis con globos y escudos: cada uno necesita su truco.",
+f4t:"Jefes gigantes",f4p:"Cada 10 niveles te espera un jefe enorme. ¿Podrás derribarlo?",
+f5t:"Clasificación mundial",f5p:"Compite con jugadores de todo el mundo en Google Play Juegos.",
+f6t:"Guardado en la nube",f6p:"Tu progreso se guarda en la nube y te sigue a tu nuevo móvil.",
+shotsH:"Echa un vistazo",shotsSub:"Gráficos 3D coloridos y caídas divertidas en cada golpe.",
+artsH:"Conoce a los zombis",artsSub:"Torpes, graciosos y siempre hambrientos: ¡nunca se rinden!",
+nyH:"❄️ Especial de fiestas",nyP:"Del 10 de diciembre al 15 de enero los tomates se convierten en bolas de nieve y los zombis se ponen festivos.",
+ctaH:"¿Listo para hacer BONK?",ctaP:"¡Coge el tirachinas y detén a la horda de zombis!",
+privacy:"Política de privacidad",studio:"Más apps de NOZIKSTUDIO",contact:"Contacto:"},
+tr:{tagline:"Sapanla komik zombi eğlencesi!",lead:"Zombiler geliyor! Bu komik 3D oyunda sevimli çizgi film zombilerini domates, çizme, bowling topu ve daha fazlasıyla çek, nişan al ve BONK'la!",getit:"Hemen indir",free:"Ücretsiz · İnternetsiz çalışır",
+featH:"Oyuncular neden seviyor",featSub:"Başlaması kolay, bırakması zor.",
+f1t:"Çek, nişan al, BONK!",f1p:"Tek parmak yeter: yay, atışının tam olarak nereye düşeceğini gösterir.",
+f2t:"Bir sürü silah",f2p:"Domates ve taştan tabanca, tüfek ve keskin nişancı dürbününe kadar – hepsini Cephanelik'te geliştir.",
+f3t:"Çılgın zombiler",f3p:"Palyaçolar, köpekler, bisikletliler, balonlu ve kalkanlı zombiler – her birinin kendi püf noktası var.",
+f4t:"Dev bosslar",f4p:"Her 10 seviyede bir dev boss seni bekliyor. Onu devirebilir misin?",
+f5t:"Dünya sıralaması",f5p:"Google Play Oyunlar'da dünyanın dört bir yanından oyuncularla yarış.",
+f6t:"Bulut kaydı",f6p:"İlerlemen bulutta saklanır ve yeni telefonuna da seninle gelir.",
+shotsH:"Bir göz at",shotsSub:"Renkli 3D grafikler ve her vuruşta komik düşüşler.",
+artsH:"Zombilerle tanış",artsSub:"Sakar, komik ve hep aç – asla pes etmezler!",
+nyH:"❄️ Yılbaşı sürprizi",nyP:"10 Aralık'tan 15 Ocak'a kadar domatesler kartopuna dönüşür, zombiler de bayram havasına girer!",
+ctaH:"BONK'a hazır mısın?",ctaP:"Sapanını kap ve zombi sürüsünü durdur!",
+privacy:"Gizlilik Politikası",studio:"NOZIKSTUDIO'nun diğer uygulamaları",contact:"İletişim:"},
+de:{tagline:"Schleuder-Spaß mit witzigen Zombies!",lead:"Die Zombies kommen! Zieh, ziel und BONK niedliche Cartoon-Zombies mit Tomaten, Stiefeln, Bowlingkugeln und vielem mehr in diesem urkomischen 3D-Spiel.",getit:"Jetzt bei",free:"Kostenlos · Funktioniert offline",
+featH:"Darum lieben es Spieler",featSub:"Leicht zu starten, schwer aufzuhören.",
+f1t:"Ziehen, zielen, BONK!",f1p:"Ein Finger genügt: Der Bogen zeigt genau, wo dein Schuss landet.",
+f2t:"Jede Menge Waffen",f2p:"Von Tomaten und Steinen bis Pistole, Gewehr und Zielfernrohr – verbessere sie im Arsenal.",
+f3t:"Verrückte Zombies",f3p:"Clowns, Hunde, Radfahrer, Zombies mit Ballons und Schilden – jeder braucht seinen eigenen Trick.",
+f4t:"Riesige Bosse",f4p:"Alle 10 Level wartet ein riesiger Boss. Schaffst du es, ihn umzuhauen?",
+f5t:"Weltweite Bestenlisten",f5p:"Miss dich mit Spielern aus aller Welt in Google Play Spiele.",
+f6t:"Cloud-Speicherung",f6p:"Dein Fortschritt wird in der Cloud gespeichert und zieht mit aufs neue Handy um.",
+shotsH:"Schau mal rein",shotsSub:"Bunte 3D-Grafik und lustige Stürze bei jedem Treffer.",
+artsH:"Lerne die Zombies kennen",artsSub:"Tollpatschig, witzig und immer hungrig – sie geben nie auf!",
+nyH:"❄️ Feiertags-Special",nyP:"Vom 10. Dezember bis 15. Januar werden Tomaten zu Schneebällen – und die Zombies sind in Festtagsstimmung!",
+ctaH:"Bereit zum BONKEN?",ctaP:"Schnapp dir die Schleuder und stopp die Zombie-Horde!",
+privacy:"Datenschutzerklärung",studio:"Mehr Apps von NOZIKSTUDIO",contact:"Kontakt:"}
+};
+var PLAY="https://play.google.com/store/apps/details?id=com.nozikstudio.zombiebonk";
+function setLang(l){
+  if(!T[l])l="en";var d=T[l];document.documentElement.lang=l;
+  document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(d[k]!=null)e.textContent=d[k];});
+  document.querySelectorAll(".langs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===l);});
+  document.querySelectorAll("[data-play]").forEach(function(a){a.href=PLAY+"&hl="+l;});
+  document.querySelectorAll("[data-shot]").forEach(function(i){i.src="img/shots/"+l+"/"+i.getAttribute("data-shot")+".webp";});
+  document.querySelectorAll("[data-home]").forEach(function(a){a.href="../?lang="+(l==="tr"?"en":l);});
+  try{localStorage.setItem("dagu_site_lang",l)}catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-l"))};});
+var start="en";
+try{var q=new URLSearchParams(location.search).get("lang");var s=localStorage.getItem("dagu_site_lang");
+  var n=(navigator.language||"en").slice(0,2).toLowerCase();start=(q&&T[q])?q:(s&&T[s])?s:(T[n]?n:"en");}catch(e){}
+setLang(start);
+</script>
+</body>
+</html>
